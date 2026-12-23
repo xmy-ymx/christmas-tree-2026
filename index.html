@@ -4632,30 +4632,12 @@ async function ng(s,e){
   u.colorSpace=he.SRGBColorSpace;
   let d=new he.MeshBasicMaterial({map:u,transparent:!0,depthWrite:!1,depthTest:!1}),p=new he.Mesh(new he.PlaneGeometry(.8,.8*16/9*600/1720),d);
   p.scale.setScalar(s.titleScale),p.position.set(-.54,.13,0),i.add(p);
-  let dc=document.createElement("canvas");
-  dc.width=512,dc.height=240;
-  let da=dc.getContext("2d");
-  da.textAlign="left",da.textBaseline="alphabetic";
-  let df='"'+s.chineseFont+'","PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif';
-  da.font='124px "'+s.scriptFont+'",cursive';
-  let dw1=da.measureText("to").width;
-  da.font='72px '+df;
-  let dw2=da.measureText("：轩").width,dg=6,dw=dw1+dg+dw2,dx=256-dw/2;
-  let dgrad=da.createLinearGradient(0,68,0,198);
-  dgrad.addColorStop(0,"#fff6e4"),dgrad.addColorStop(1,"#edc489");
-  da.fillStyle=dgrad,da.shadowColor="rgba(255,190,105,.58)",da.shadowBlur=22;
-  da.font='124px "'+s.scriptFont+'",cursive',da.fillText("to",dx,160);
-  da.font='72px '+df,da.fillText("：轩",dx+dw1+dg,148);
-  let du=new he.CanvasTexture(dc);
-  du.colorSpace=he.SRGBColorSpace;
-  let dd=new he.MeshBasicMaterial({map:du,transparent:!0,depthWrite:!1,depthTest:!1}),dp=new he.Mesh(new he.PlaneGeometry(.38,.38*16/9*240/512),dd);
-  dp.position.set(.71,.09,0),dp.renderOrder=1,i.add(dp);
   let m=s.codeBackground?ig(i,e,s):null,[v,f]=s.titleFade;
   return{
     scene:i,camera:n,
     update(g){
       let x=Qi(v,f,g);
-      d.opacity=.98*x,p.position.y=.126+.014*x,dd.opacity=.98*x,dp.position.y=.09+.014*x,m?.(g,x);
+      d.opacity=.98*x,p.position.y=.126+.014*x,m?.(g,x);
     }
   };
 }
@@ -5428,14 +5410,14 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     if (!frameEl.dataset.bound) {
       frameEl.dataset.bound = '1';
       frameEl.addEventListener('load', () => {
-        try { frameEl.contentWindow.postMessage({ type: 'christmas:set-to', to: '轩' }, '*'); } catch {}
+        try { frameEl.contentWindow.postMessage({ type: 'christmas:set-to', to: '' }, '*'); } catch {}
       });
     }
     if (!frameEl.getAttribute('src')) frameEl.setAttribute('src', frameEl.dataset.src);
     shell.classList.add('is-open');
     shell.setAttribute('aria-hidden', 'false');
     setTimeout(() => {
-      try { frameEl.contentWindow.postMessage({ type: 'christmas:set-to', to: '轩' }, '*'); } catch {}
+      try { frameEl.contentWindow.postMessage({ type: 'christmas:set-to', to: '' }, '*'); } catch {}
     }, 500);
     setTimeout(() => backBtn.focus({ preventScroll: true }), 80);
   }

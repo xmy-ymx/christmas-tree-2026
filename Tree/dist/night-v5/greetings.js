@@ -1,5 +1,5 @@
 'use strict';
-const personalDefaults = { to: '轩', from: '', wish: '愿这个冬夜，有一束光专为你亮起。' };
+const personalDefaults = { to: '', from: '', wish: '愿这个冬夜，有一束光专为你亮起。' };
 const TreeLetter = (() => {
   const id = 'tree-data';
   const previewKey = 'christmas-tree-preview-v6';

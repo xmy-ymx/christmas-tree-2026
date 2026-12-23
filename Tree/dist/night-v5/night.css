@@ -142,17 +142,6 @@ textarea:focus-visible {
   line-height: 1.4;
   margin: 0;
 }
-.for-xuan {
-  font-family: var(--guide);
-  font-size: clamp(15px, 1.42vw, 26px);
-  font-weight: 500;
-  letter-spacing: 0.055em;
-  color: #f0d39a;
-  white-space: nowrap;
-  margin-left: 2px;
-  transform: rotate(-4deg);
-  text-shadow: 0 0 18px #ffca7e55, 0 1px 5px #08111b;
-}
 .sigil {
   position: relative;
   width: 28px;
@@ -670,11 +659,6 @@ textarea:focus-visible {
   }
   .nameplate {
     gap: 8px;
-  }
-  .for-xuan {
-    font-size: 13px;
-    margin-left: 0;
-    transform: rotate(-3deg) translateY(2px);
   }
   .sigil {
     width: 20px;
