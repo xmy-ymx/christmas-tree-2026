@@ -1,5 +1,6 @@
-把 13 首完整版 MP3 放到本文件夹，文件名如下：
+把 14 首完整版 MP3 放到本文件夹，文件名如下：
 
+00-yujian.mp3              遇见 - 孙燕姿
 01-mingtian-guohou.mp3     明天过后 - 张杰
 02-tai-congming.mp3        太聪明 - 陈绮贞
 03-ta-bu-dong.mp3          他不懂 - 张杰
