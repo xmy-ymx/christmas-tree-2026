@@ -153,12 +153,24 @@ body.export .netease-player{display:none}
   .color-dot{width:19px;height:19px}
   #toast{top:52px;bottom:auto;left:10px;transform:translateY(0);max-width:76%}
 }
+.blessing-card{position:absolute;z-index:6;right:2%;top:50%;transform:translateY(-50%);width:17%;min-width:150px;max-width:320px;max-height:72%;margin:0;padding:clamp(10px,1.2vw,18px);overflow:auto;border:1px solid #e4cfa34d;border-radius:16px;background:linear-gradient(155deg,#0b172be6,#162338db 55%,#0d1a2ce6);box-shadow:0 14px 40px #02061180,inset 0 1px #ffffff12;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f4e9d2;text-align:left;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",serif;pointer-events:auto;scrollbar-width:thin}
+.blessing-card h2{margin:0 0 9px;padding:0 0 7px;font-size:clamp(13px,1.05vw,20px);line-height:1.35;font-weight:600;letter-spacing:.06em;color:#f2d59d;border-bottom:1px solid #e4cfa333}
+.blessing-card p{margin:0;font-size:clamp(10px,.83vw,14px);line-height:1.72;letter-spacing:.025em;color:#f2eadc;text-shadow:0 1px 6px #02061180}
+.blessing-close{display:none;position:absolute;right:8px;top:8px;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:#ffffff12;color:#f4ead8;font-size:19px;line-height:1;cursor:pointer}
+.blessing-toggle{display:none;position:absolute;z-index:8;left:10px;bottom:10px;align-items:center;gap:5px;padding:6px 10px;border:1px solid #decda64d;border-radius:999px;background:#0b182ae0;color:#f2e2c3;font:500 10.5px/1.1 "PingFang SC",sans-serif;letter-spacing:.04em;box-shadow:0 6px 20px #02061180;cursor:pointer;pointer-events:auto}
+@media (max-width:760px){
+  .blessing-card{display:none;position:fixed;z-index:90;left:50%;top:50%;right:auto;width:min(86vw,380px);min-width:0;max-width:none;max-height:72vh;transform:translate(-50%,-50%);padding:20px 18px 18px;border-radius:18px;background:#0b172bf5}
+  .blessing-card.open{display:block}
+  .blessing-close{display:flex;align-items:center;justify-content:center}
+  .blessing-toggle{display:inline-flex}
+}
 html[data-quality="lite"] .glass-button,
 html[data-quality="lite"] .palette,
 html[data-quality="lite"] #toast,
 html[data-quality="lite"] .np-bar,
 html[data-quality="lite"] .np-list,
 html[data-quality="lite"] #back-3d{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+html[data-quality="lite"] .blessing-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html[data-quality="lite"] body,html[data-quality="lite"] .np-list{transition:none!important}
 @media (prefers-reduced-motion:reduce){
   .np-vinyl,.np-eq b{animation:none}
@@ -171,6 +183,12 @@ html[data-quality="lite"] body,html[data-quality="lite"] .np-list{transition:non
   <button class="glass-button" id="toggle-galaxy" type="button" aria-pressed="false" title="展开可旋转的星河">✧ 展开星河</button>
   <button class="glass-button primary" id="enter-tree" type="button" title="进入可亲手拾取星屑、手势互动并展开星河的完整版">进入互动版 →</button>
 </div>
+<aside class="blessing-card" id="blessing-card" aria-label="给陈晨的圣诞祝福">
+  <button class="blessing-close" id="blessing-close" type="button" aria-label="关闭祝福">×</button>
+  <h2>To：陈晨</h2>
+  <p>圣诞快乐，愿这个冬天，爱与好运都偏向沉稳又努力的你，一切都会顺顺利利～<br>愿你一直以来的坚持都有回响，认真许下的愿望都一一实现；<br>愿你外冷内热的心总被温柔理解，永远自由、热烈，笃定，所求皆如愿！</p>
+</aside>
+<button class="blessing-toggle" id="blessing-toggle" type="button" aria-controls="blessing-card">查看祝福</button>
 <div class="palette" aria-label="星屑拾色">
   <span>星屑</span>
   <button class="color-dot" type="button" data-color="silver" style="--c:#d3e1ec" aria-label="月银星屑" title="月银星屑 · 点击或拖到树上"></button>
@@ -4740,6 +4758,9 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   const galaxyBtn = document.getElementById('toggle-galaxy');
   const lightBtn = document.getElementById('light-tree');
   const palette = [...document.querySelectorAll('.color-dot')];
+  const blessingCard = document.getElementById('blessing-card');
+  const blessingToggle = document.getElementById('blessing-toggle');
+  const blessingClose = document.getElementById('blessing-close');
   const npPlayer = document.getElementById('netease-player');
   const npDisc = document.getElementById('np-disc');
   const npTitle = document.getElementById('np-title');
@@ -5433,7 +5454,17 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
 
   enterBtn.addEventListener('click', openInteractive);
   backBtn.addEventListener('click', closeInteractive);
+  if (blessingToggle && blessingCard) {
+    blessingToggle.addEventListener('click', () => {
+      blessingCard.classList.add('open');
+      if (blessingClose) blessingClose.focus({ preventScroll: true });
+    });
+  }
+  if (blessingClose && blessingCard) {
+    blessingClose.addEventListener('click', () => blessingCard.classList.remove('open'));
+  }
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && blessingCard) blessingCard.classList.remove('open');
     if (e.key === 'Escape' && shell.classList.contains('is-open')) {
       e.preventDefault();
       closeInteractive();
