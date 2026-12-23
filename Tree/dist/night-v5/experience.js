@@ -284,6 +284,9 @@ class ChristmasEve {
         this.note('浏览器暂时无法播放音乐');
       } finally {
         btn.disabled = false;
+        try {
+          window.parent.postMessage({ type: 'christmas:iframe-sound', playing: this.music.on }, '*');
+        } catch {}
       }
     });
     this.el('next-stage').addEventListener('click', () => this.advance());
