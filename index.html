@@ -5433,7 +5433,7 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   function openInteractive() {
     wasPlaying = play && play.textContent === '暂停';
     if (wasPlaying) play.click();
-    pausePlayerForOverlay();
+    if (!player.playing) togglePlayer();
     if (!frameEl.dataset.bound) {
       frameEl.dataset.bound = '1';
       frameEl.addEventListener('load', () => {
@@ -5665,6 +5665,14 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     player.treePaused = false;
     syncPlayerUI();
   }
+  window.addEventListener('message', (event) => {
+    const data = event.data;
+    if (data && data.type === 'christmas:iframe-sound' && data.playing && player.playing) {
+      audio.pause();
+      player.playing = false;
+      syncPlayerUI();
+    }
+  });
 
   if (npTracks) {
     npTracks.addEventListener('click', (e) => {
