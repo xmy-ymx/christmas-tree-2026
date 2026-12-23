@@ -40,10 +40,10 @@ body.export #magic,body.export .stage-tools,body.export .palette,body.export #to
 <style id="netease-player-style">
 nav{display:none!important}
 @property --dock-h{syntax:"<length>";inherits:true;initial-value:118px}
-:root{--top-h:44px;--bar-h:104px;--dock-h:calc(var(--bar-h) + 14px)}
-body{display:grid;grid-template-rows:var(--top-h) minmax(0,1fr) var(--dock-h);place-items:stretch;overflow:hidden;transition:--dock-h .46s cubic-bezier(.2,.8,.2,1)}
+:root{--bar-h:104px;--dock-h:calc(var(--bar-h) + 14px)}
+body{display:grid;grid-template-rows:minmax(0,1fr) var(--dock-h);place-items:stretch;overflow:hidden;transition:--dock-h .46s cubic-bezier(.2,.8,.2,1)}
 body.playlist-open{--dock-h:min(380px,46vh)}
-main{width:min(100%,calc((100vh - var(--top-h) - var(--dock-h)) * 16 / 9))!important;max-width:100vw;justify-self:center;align-self:center;overflow:hidden}
+main{width:min(100%,calc((100vh - var(--dock-h)) * 16 / 9))!important;max-width:100vw;justify-self:center;align-self:center;overflow:hidden}
 #toast{left:clamp(12px,2.2vw,26px);right:auto;bottom:calc(clamp(12px,2.2vh,24px) + 58px);transform:translateY(10px)}
 #toast.show{transform:translateY(0)}
 .netease-player{position:relative;z-index:20;width:100%;height:var(--dock-h);padding:6px clamp(12px,2.2vw,26px) 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
@@ -68,12 +68,10 @@ main{width:min(100%,calc((100vh - var(--top-h) - var(--dock-h)) * 16 / 9))!impor
 .np-progress{position:relative;height:3px;margin-top:8px;border-radius:3px;background:#ffffff1a;overflow:hidden}
 #np-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ec4141,#ff6c6c);box-shadow:0 0 8px #ec41416b;transition:width .14s linear}
 .np-times{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;line-height:1.2;color:#7f8390;font-variant-numeric:tabular-nums}
-.stage-tools{position:relative;top:auto;right:auto;z-index:20;width:100%;max-width:none;height:var(--top-h);padding:6px clamp(12px,2.2vw,26px) 4px;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;flex-wrap:nowrap;pointer-events:auto}
-.stage-tools .glass-button{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border:1px solid #decda63b;border-radius:999px;background:linear-gradient(180deg,#152439dc,#0a1422d9);color:#f0e5cf;font-size:11px;letter-spacing:.04em;box-shadow:0 8px 30px #02061159;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .18s,border-color .18s,color .18s,transform .18s}
-.stage-tools .glass-button:hover,.stage-tools .glass-button:focus-visible{transform:translateY(-1px);background:linear-gradient(180deg,#1b2e48dc,#0c192ada);border-color:#f5d9a278;color:#fff8e8;box-shadow:0 10px 34px #02061180,0 0 20px #eabf6a33;outline:none}
-.stage-tools .glass-button.primary{background:linear-gradient(135deg,#1d5270e8,#133a52e8);border-color:#97d9ef75;color:#f7fbff;box-shadow:0 8px 28px #03122180,0 0 24px #42b5dd42}
-.stage-tools .glass-button.primary:hover{background:linear-gradient(135deg,#24617fe8,#174662e8);border-color:#d6f4ffb0;box-shadow:0 0 32px #63c9ed66}
-.tool-short{display:none}
+.stage-tools{top:clamp(6px,1.5vh,12px);right:clamp(8px,1.8vw,18px);gap:5px;max-width:min(62vw,520px)}
+.stage-tools .glass-button{padding:5px 8px;border-radius:999px;font-size:10px;line-height:1.1;letter-spacing:.02em;box-shadow:0 4px 16px #02061159;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stage-tools .glass-button:hover,.stage-tools .glass-button:focus-visible{transform:none}
+.stage-tools .glass-button.primary{box-shadow:0 0 18px #42b5dd33}
 .np-queue-toggle{appearance:none;-webkit-appearance:none;position:relative;z-index:1;flex:0 0 auto;height:38px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff1c;border-radius:10px;background:#ffffff0a;color:#cfd1da;cursor:pointer;font:500 12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:.03em;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
 .np-queue-toggle:hover,.np-queue-toggle:focus-visible,.np-queue-toggle[aria-expanded="true"]{background:#ec41411c;border-color:#ec41416b;color:#ff7373;outline:none}
 .np-queue-icon{display:inline-flex;flex-direction:column;gap:3px;width:14px}
@@ -118,11 +116,11 @@ body.playlist-open .np-list{flex:1 1 auto;max-height:none;opacity:1;transform:no
 .np-track.is-current .np-dur{color:#b95656}
 @keyframes np-spin{to{transform:rotate(360deg)}}
 @keyframes np-eq{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
-body.export{grid-template-rows:0 minmax(0,1fr) 0}
+body.export{grid-template-rows:minmax(0,1fr) 0}
 body.export main{width:min(100vw,177.778vh)!important}
 body.export .netease-player{display:none}
 @media (max-width:760px){
-  :root{--top-h:38px;--bar-h:74px;--dock-h:calc(var(--bar-h) + 14px)}
+  :root{--bar-h:74px;--dock-h:calc(var(--bar-h) + 14px)}
   body.playlist-open{--dock-h:min(330px,52vh)}
   .netease-player{padding:5px 8px 7px}
   .np-bar{padding:5px 7px;gap:7px;border-radius:13px}
@@ -136,10 +134,11 @@ body.export .netease-player{display:none}
   #np-artist{display:none}
   .np-progress{margin-top:4px}
   .np-times{font-size:9px}
-  .stage-tools{padding:3px 10px;gap:5px}
-  .stage-tools .glass-button{padding:4px 8px;font-size:10px;border-radius:9px}
-  .stage-tools .tool-label{display:none}
-  .stage-tools .tool-short{display:inline}
+  .stage-tools{top:5px;right:5px;gap:3px;max-width:none}
+  .stage-tools .glass-button{padding:4px 6px;font-size:0;line-height:1}
+  .stage-tools #light-tree::after{content:"✦";font-size:11px}
+  .stage-tools #toggle-galaxy::after{content:"✧";font-size:11px}
+  .stage-tools #enter-tree::after{content:"互动";font-size:9px}
   .np-queue-toggle{height:32px;padding:0 8px;gap:4px;border-radius:9px}
   .np-queue-label{display:none}
   .np-queue-count{min-width:17px;height:17px;padding:0 4px}
@@ -168,13 +167,12 @@ html[data-quality="lite"] body,html[data-quality="lite"] .np-list{transition:non
   .np-arm,#np-progress-fill,.np-list,body{transition:none}
 }
 </style>
-</head><body>
+</head><body><main><canvas aria-label="极光星尘 · 圣诞树生长动画"></canvas><canvas id="magic" aria-hidden="true"></canvas><div id="status" role="status">正在加载极光星尘…</div>
 <div class="stage-tools" aria-label="圣诞树增强控制">
-  <button class="glass-button" id="light-tree" type="button" title="点亮顶星并绽放极光烟花"><span class="tool-icon">✦</span><span class="tool-label">点亮顶星</span></button>
-  <button class="glass-button" id="toggle-galaxy" type="button" aria-pressed="false" title="展开可旋转的星河"><span class="tool-icon">✧</span><span class="tool-label">展开星河</span></button>
-  <button class="glass-button primary" id="enter-tree" type="button" title="进入可亲手拾取星屑、手势互动并展开星河的完整版"><span class="tool-label">进入互动版 →</span><span class="tool-short">互动</span></button>
+  <button class="glass-button" id="light-tree" type="button" title="点亮顶星并绽放极光烟花">✦ 点亮顶星</button>
+  <button class="glass-button" id="toggle-galaxy" type="button" aria-pressed="false" title="展开可旋转的星河">✧ 展开星河</button>
+  <button class="glass-button primary" id="enter-tree" type="button" title="进入可亲手拾取星屑、手势互动并展开星河的完整版">进入互动版 →</button>
 </div>
-<main><canvas aria-label="极光星尘 · 圣诞树生长动画"></canvas><canvas id="magic" aria-hidden="true"></canvas><div id="status" role="status">正在加载极光星尘…</div>
 <div class="palette" aria-label="星屑拾色">
   <span>星屑</span>
   <button class="color-dot" type="button" data-color="silver" style="--c:#d3e1ec" aria-label="月银星屑" title="月银星屑 · 点击或拖到树上"></button>
@@ -187,8 +185,8 @@ html[data-quality="lite"] body,html[data-quality="lite"] .np-list{transition:non
 <section class="netease-player" id="netease-player" aria-label="屋顶橙子味音乐播放器">
   <aside class="np-list" id="np-list" aria-label="播放列表">
     <header class="np-list-head">
-      <div><i class="np-list-icon" aria-hidden="true"></i><strong>播放列表</strong><small id="np-count">共 4 首</small></div>
-      <span class="np-mode">高潮循环</span>
+      <div><i class="np-list-icon" aria-hidden="true"></i><strong>播放列表</strong><small id="np-count">共 13 首</small></div>
+      <span class="np-mode">循环播放</span>
     </header>
     <ol id="np-tracks"></ol>
   </aside>
@@ -199,14 +197,14 @@ html[data-quality="lite"] body,html[data-quality="lite"] .np-list{transition:non
     </button>
     <div class="np-meta">
       <div class="np-kicker"><i class="np-red-dot"></i><span>屋顶橙子味</span><span class="np-state" id="np-state">点击唱片播放</span></div>
-      <div class="np-songline"><strong id="np-title">天下</strong><span id="np-artist">张杰</span></div>
-      <div class="np-progress" id="np-progress" role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><span id="np-progress-fill"></span></div>
-      <div class="np-times"><time id="np-current">00:00</time><time id="np-duration">00:14</time></div>
+      <div class="np-songline"><strong id="np-title">明天过后</strong><span id="np-artist">张杰</span></div>
+      <div class="np-progress" id="np-progress" role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="np-progress-fill"></span></div>
+      <div class="np-times"><time id="np-current">00:00</time><time id="np-duration">00:30</time></div>
     </div>
     <button class="np-queue-toggle" id="np-queue-toggle" type="button" aria-expanded="false" aria-controls="np-list" aria-label="展开播放列表" title="展开播放列表">
       <span class="np-queue-icon" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="np-queue-label">播放列表</span>
-      <span class="np-queue-count" id="np-queue-count">4</span>
+      <span class="np-queue-count" id="np-queue-count">13</span>
     </button>
   </div>
 </section>
@@ -4827,18 +4825,37 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   };
   const NAMES = { silver: '月银', rose: '烟粉', apricot: '杏桃', amber: '琥珀' };
   const TRACKS = [
-    { title: '天下', artist: '张杰', album: '明天过后', duration: 14, src: 'audio/zhangjie-tianxia.m4a' },
-    { title: '明天过后', artist: '张杰', album: '明天过后', duration: 14, src: 'audio/zhangjie-mingtian.m4a' },
-    { title: '这，就是爱', artist: '张杰', album: '这，就是爱', duration: 14, src: 'audio/zhangjie-zhejiushi.m4a' },
-    { title: '逆战', artist: '张杰', album: '听！我们的歌', duration: 14, src: 'audio/zhangjie-nizhan.m4a' }
+    { title: '明天过后', artist: '张杰', album: '明天过后', duration: 30, preview: 'audio/preview/01-mingtian-guohou.m4a', full: 'audio/full/01-mingtian-guohou.mp3' },
+    { title: '太聪明', artist: '陈绮贞', album: 'Groupies', duration: 30, preview: 'audio/preview/02-tai-congming.m4a', full: 'audio/full/02-tai-congming.mp3' },
+    { title: '他不懂', artist: '张杰', album: '爱，不解释', duration: 30, preview: 'audio/preview/03-ta-bu-dong.m4a', full: 'audio/full/03-ta-bu-dong.mp3' },
+    { title: '勇气', artist: '梁静茹', album: '勇气', duration: 30, preview: 'audio/preview/04-yongqi.m4a', full: 'audio/full/04-yongqi.mp3' },
+    { title: '我不知道', artist: '梁博', album: '我不知道2020', duration: 30, preview: 'audio/preview/05-wo-bu-zhidao.m4a', full: 'audio/full/05-wo-bu-zhidao.mp3' },
+    { title: '晴天', artist: '周杰伦', album: '叶惠美', duration: 30, preview: 'audio/preview/06-qingtian.m4a', full: 'audio/full/06-qingtian.mp3' },
+    { title: '不将就', artist: '李荣浩', album: '有理想', duration: 30, preview: 'audio/preview/07-bu-jiangjiu.m4a', full: 'audio/full/07-bu-jiangjiu.mp3' },
+    { title: '一路向北', artist: '周杰伦', album: '11月的萧邦', duration: 30, preview: 'audio/preview/08-yilu-xiangbei.m4a', full: 'audio/full/08-yilu-xiangbei.mp3' },
+    { title: '逆光', artist: '孙燕姿', album: '逆光', duration: 30, preview: 'audio/preview/09-niguang.m4a', full: 'audio/full/09-niguang.mp3' },
+    { title: 'Always Online', artist: '林俊杰', album: 'JJ陆', duration: 30, preview: 'audio/preview/10-always-online.m4a', full: 'audio/full/10-always-online.mp3' },
+    { title: '想念你想我', artist: '周兴哲', album: '几乎是爱情', duration: 30, preview: 'audio/preview/11-xiangnian-ni-xiangwo.m4a', full: 'audio/full/11-xiangnian-ni-xiangwo.mp3' },
+    { title: '葡萄成熟时', artist: '陈奕迅', album: 'U87', duration: 30, preview: 'audio/preview/12-putao-chengshushi.m4a', full: 'audio/full/12-putao-chengshushi.mp3' },
+    { title: '日落大道', artist: '梁博', album: '迷藏', duration: 30, preview: 'audio/preview/13-riluo-dadao.m4a', full: 'audio/full/13-riluo-dadao.mp3' }
   ];
+  for (const track of TRACKS) track.resolvedSrc = track.preview;
   const player = { index: 0, playing: false, elapsed: 0, lastPaint: -1, treePaused: false, startedOnce: false, audioIndex: -1 };
   const audio = new Audio();
   audio.preload = 'auto';
   audio.playsInline = true;
   audio.setAttribute('playsinline', '');
-  audio.loop = true;
+  audio.loop = false;
   audio.volume = .85;
+  audio.addEventListener('loadedmetadata', () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const index = player.audioIndex;
+    if (index < 0 || !TRACKS[index]) return;
+    const track = TRACKS[index];
+    track.duration = audio.duration;
+    updateTrackDuration(index, track.duration);
+    if (index === player.index) paintProgress();
+  });
   const CAMERA = [
     [0, 0, .19, .8, 3.85, 0, .83],
     [2, .22, .93, 4.55, 0, .89, 0],
@@ -5433,13 +5450,39 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
   }
 
+  function updateTrackDuration(index, duration) {
+    if (!npTracks) return;
+    const cell = npTracks.querySelector(`.np-track[data-track="${index}"] .np-dur`);
+    if (cell) cell.textContent = fmtTime(duration);
+    if (player.index === index && npDuration) npDuration.textContent = fmtTime(duration);
+  }
+
+  function probeFull(track, index) {
+    if (!track.full) return;
+    const probe = new Audio();
+    probe.preload = 'metadata';
+    probe.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(probe.duration) && probe.duration > 1) {
+        track.resolvedSrc = track.full;
+        track.duration = probe.duration;
+        updateTrackDuration(index, probe.duration);
+        if (player.index === index) paintProgress();
+      }
+      try { probe.removeAttribute('src'); probe.load(); } catch {}
+    }, { once: true });
+    probe.addEventListener('error', () => {
+      try { probe.removeAttribute('src'); } catch {}
+    }, { once: true });
+    probe.src = track.full;
+  }
+
   function renderTrackList() {
     if (!npTracks) return;
     npTracks.innerHTML = TRACKS.map((track, index) =>
-      `<li><button class="np-track" type="button" data-track="${index}" aria-label="播放 ${track.artist}《${track.title}》高潮片段">` +
+      `<li><button class="np-track" type="button" data-track="${index}" aria-label="播放 ${track.artist}《${track.title}》">` +
       `<span class="np-index"><span class="np-num">${String(index + 1).padStart(2, '0')}</span><span class="np-eq" aria-hidden="true"><b></b><b></b><b></b></span></span>` +
       `<span class="np-heart" aria-hidden="true">♡</span>` +
-      `<span class="np-title-cell"><span class="np-track-title">${track.title}</span><span class="np-clip-badge">高潮</span></span>` +
+      `<span class="np-track-title">${track.title}</span>` +
       `<span class="np-track-artist">${track.artist}</span>` +
       `<span class="np-track-album">${track.album}</span>` +
       `<span class="np-dur">${fmtTime(track.duration)}</span></button></li>`
@@ -5514,7 +5557,7 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     if (changed) {
       audio.pause();
       player.audioIndex = next;
-      audio.src = TRACKS[next].src;
+      audio.src = TRACKS[next].resolvedSrc || TRACKS[next].preview;
       audio.load();
     } else {
       try { audio.currentTime = 0; } catch {}
@@ -5563,7 +5606,7 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     }
     if (player.audioIndex !== player.index || !audio.getAttribute('src')) {
       player.audioIndex = player.index;
-      audio.src = TRACKS[player.index].src;
+      audio.src = TRACKS[player.index].resolvedSrc || TRACKS[player.index].preview;
       audio.load();
     }
     let result;
@@ -5598,6 +5641,9 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
       if (btn) playTrack(Number(btn.dataset.track));
     });
   }
+  audio.addEventListener('ended', () => {
+    if (player.playing) playTrack((player.index + 1) % TRACKS.length, true);
+  });
   if (npDisc) npDisc.addEventListener('click', () => togglePlayer());
   function setQueueOpen(open) {
     const expanded = !!open;
@@ -5614,6 +5660,7 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   renderTrackList();
   syncPlayerUI();
   setQueueOpen(false);
+  TRACKS.forEach(probeFull);
 
   let nextShoot = 1.6;
 
