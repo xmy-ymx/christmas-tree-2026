@@ -14,4 +14,4 @@
 12-putao-chengshushi.mp3   葡萄成熟时 - 陈奕迅
 13-riluo-dadao.mp3         日落大道 - 梁博
 
-页面加载时会自动检测这些文件；存在时优先播放完整版，否则播放 audio/preview 中的官方 30 秒试听。
+目前页面播放 audio/preview 中的官方 30 秒试听。放入完整版 MP3 后，请让 Codex 重新接入完整版播放。

@@ -49,7 +49,7 @@ main{width:min(100%,calc((100vh - var(--dock-h)) * 16 / 9))!important;max-width:
 .netease-player{position:relative;z-index:20;width:100%;height:var(--dock-h);padding:6px clamp(12px,2.2vw,26px) 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
 .np-bar{position:relative;z-index:1;flex:0 0 var(--bar-h);width:min(100%,1040px);height:var(--bar-h);display:flex;align-items:center;gap:15px;padding:6px 12px 6px 8px;border:1px solid #ffffff16;border-radius:16px;background:linear-gradient(180deg,#191b24f2,#11131bf5);box-shadow:0 14px 40px #000000b8,inset 0 1px #ffffff0d;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:visible}
 .np-bar::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ec414124,transparent 42%,#f3c1780d);pointer-events:none}
-.np-disc{position:relative;z-index:1;flex:0 0 auto;width:88px;height:88px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;outline:none}
+.np-disc{position:relative;z-index:1;flex:0 0 auto;width:88px;height:88px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .np-disc:focus-visible{box-shadow:0 0 0 2px #ec4141,0 0 0 5px #ec41413d}
 .np-vinyl{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0a0b0f 0 1.5px,#252834 2.5px 3.5px);box-shadow:0 0 0 1px #ffffff29,0 8px 22px #000c,inset 0 0 14px #000;animation:np-spin 16s linear infinite;animation-play-state:paused;overflow:visible}
 .netease-player.is-playing .np-vinyl{animation-play-state:running}
@@ -128,7 +128,8 @@ body.export .netease-player{display:none}
   .np-cover{border-radius:5px}
   .np-arm{right:-13px;top:-6px;transform:scale(.68) rotate(-29deg)}
   .netease-player.is-playing .np-arm{transform:scale(.68) rotate(-7deg)}
-  .np-kicker{display:none}
+  .np-kicker{display:flex;font-size:8px;line-height:1.1;gap:4px;margin-bottom:1px}
+  .np-state{font-size:8px}
   .np-songline{display:block;margin-top:0}
   #np-title{display:block;max-width:100%;font-size:12.5px}
   #np-artist{display:none}
@@ -187,6 +188,7 @@ html[data-quality="lite"] body,html[data-quality="lite"] .np-list{transition:non
     </header>
     <ol id="np-tracks"></ol>
   </aside>
+  <audio id="player-audio" preload="auto" playsinline webkit-playsinline x5-playsinline aria-hidden="true"></audio>
   <div class="np-bar">
     <button class="np-disc" id="np-disc" type="button" aria-label="播放音乐" aria-pressed="false" title="点击唱片播放或暂停">
       <span class="np-vinyl"><img class="np-cover" src="mmexport1797953878730.jpg" alt="唱片封面"></span>
@@ -4838,12 +4840,26 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   ];
   for (const track of TRACKS) track.resolvedSrc = track.preview;
   const player = { index: 0, playing: false, elapsed: 0, lastPaint: -1, treePaused: false, startedOnce: false, audioIndex: -1 };
-  const audio = new Audio();
+  const audio = document.getElementById('player-audio') || new Audio();
   audio.preload = 'auto';
   audio.playsInline = true;
   audio.setAttribute('playsinline', '');
+  audio.setAttribute('webkit-playsinline', '');
+  audio.setAttribute('x5-playsinline', 'true');
   audio.loop = false;
   audio.volume = .85;
+  audio.addEventListener('playing', () => {
+    if (audio.paused || player.audioIndex < 0) return;
+    player.playing = true;
+    player.startedOnce = true;
+    syncPlayerUI();
+  });
+  audio.addEventListener('error', () => {
+    if (!player.playing) return;
+    player.playing = false;
+    syncPlayerUI();
+    toast('音乐加载失败，请检查网络');
+  });
   audio.addEventListener('loadedmetadata', () => {
     if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
     const index = player.audioIndex;
@@ -5454,25 +5470,6 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     if (player.index === index && npDuration) npDuration.textContent = fmtTime(duration);
   }
 
-  function probeFull(track, index) {
-    if (!track.full) return;
-    const probe = new Audio();
-    probe.preload = 'metadata';
-    probe.addEventListener('loadedmetadata', () => {
-      if (Number.isFinite(probe.duration) && probe.duration > 1) {
-        track.resolvedSrc = track.full;
-        track.duration = probe.duration;
-        updateTrackDuration(index, probe.duration);
-        if (player.index === index) paintProgress();
-      }
-      try { probe.removeAttribute('src'); probe.load(); } catch {}
-    }, { once: true });
-    probe.addEventListener('error', () => {
-      try { probe.removeAttribute('src'); } catch {}
-    }, { once: true });
-    probe.src = track.full;
-  }
-
   function renderTrackList() {
     if (!npTracks) return;
     npTracks.innerHTML = TRACKS.map((track, index) =>
@@ -5555,7 +5552,6 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
       audio.pause();
       player.audioIndex = next;
       audio.src = TRACKS[next].resolvedSrc || TRACKS[next].preview;
-      audio.load();
     } else {
       try { audio.currentTime = 0; } catch {}
     }
@@ -5568,7 +5564,17 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
       return Promise.resolve(false);
     }
     let result;
-    try { result = audio.play(); } catch { result = Promise.reject(); }
+    try {
+      result = audio.play();
+    } catch {
+      player.playing = false;
+      syncPlayerUI();
+      toast('浏览器暂时无法播放音乐');
+      return Promise.resolve(false);
+    }
+    player.playing = true;
+    player.startedOnce = true;
+    syncPlayerUI();
     if (!result || typeof result.then !== 'function') {
       finishPlayback(next);
       return Promise.resolve(true);
@@ -5604,10 +5610,19 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     if (player.audioIndex !== player.index || !audio.getAttribute('src')) {
       player.audioIndex = player.index;
       audio.src = TRACKS[player.index].resolvedSrc || TRACKS[player.index].preview;
-      audio.load();
     }
     let result;
-    try { result = audio.play(); } catch { result = Promise.reject(); }
+    try {
+      result = audio.play();
+    } catch {
+      player.playing = false;
+      syncPlayerUI();
+      toast('浏览器暂时无法播放音乐');
+      return Promise.resolve(false);
+    }
+    player.playing = true;
+    player.startedOnce = true;
+    syncPlayerUI();
     if (!result || typeof result.then !== 'function') {
       finishPlayback(player.index);
       return Promise.resolve(true);
@@ -5657,7 +5672,6 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   renderTrackList();
   syncPlayerUI();
   setQueueOpen(false);
-  TRACKS.forEach(probeFull);
 
   let nextShoot = 1.6;
 
