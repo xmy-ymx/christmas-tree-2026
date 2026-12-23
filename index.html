@@ -207,7 +207,7 @@ html[data-quality="lite"] body,html[data-quality="lite"] .np-list{transition:non
 <section class="netease-player" id="netease-player" aria-label="屋顶橙子味音乐播放器">
   <aside class="np-list" id="np-list" aria-label="播放列表">
     <header class="np-list-head">
-      <div><i class="np-list-icon" aria-hidden="true"></i><strong>播放列表</strong><small id="np-count">共 13 首</small></div>
+      <div><i class="np-list-icon" aria-hidden="true"></i><strong>播放列表</strong><small id="np-count">共 14 首</small></div>
       <span class="np-mode">循环播放</span>
     </header>
     <ol id="np-tracks"></ol>
@@ -220,14 +220,14 @@ html[data-quality="lite"] body,html[data-quality="lite"] .np-list{transition:non
     </button>
     <div class="np-meta">
       <div class="np-kicker"><i class="np-red-dot"></i><span>屋顶橙子味</span><span class="np-state" id="np-state">点击唱片播放</span></div>
-      <div class="np-songline"><strong id="np-title">明天过后</strong><span id="np-artist">张杰</span></div>
+      <div class="np-songline"><strong id="np-title">遇见</strong><span id="np-artist">孙燕姿</span></div>
       <div class="np-progress" id="np-progress" role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="np-progress-fill"></span></div>
       <div class="np-times"><time id="np-current">00:00</time><time id="np-duration">00:30</time></div>
     </div>
     <button class="np-queue-toggle" id="np-queue-toggle" type="button" aria-expanded="false" aria-controls="np-list" aria-label="展开播放列表" title="展开播放列表">
       <span class="np-queue-icon" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="np-queue-label">播放列表</span>
-      <span class="np-queue-count" id="np-queue-count">13</span>
+      <span class="np-queue-count" id="np-queue-count">14</span>
     </button>
   </div>
 </section>
@@ -4833,6 +4833,7 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   };
   const NAMES = { silver: '月银', rose: '烟粉', apricot: '杏桃', amber: '琥珀' };
   const TRACKS = [
+    { title: '遇见', artist: '孙燕姿', album: '2 Her', duration: 30, preview: 'audio/preview/00-yujian.m4a', full: 'audio/full/00-yujian.mp3' },
     { title: '明天过后', artist: '张杰', album: '明天过后', duration: 30, preview: 'audio/preview/01-mingtian-guohou.m4a', full: 'audio/full/01-mingtian-guohou.mp3' },
     { title: '太聪明', artist: '陈绮贞', album: 'Groupies', duration: 30, preview: 'audio/preview/02-tai-congming.m4a', full: 'audio/full/02-tai-congming.mp3' },
     { title: '他不懂', artist: '张杰', album: '爱，不解释', duration: 30, preview: 'audio/preview/03-ta-bu-dong.m4a', full: 'audio/full/03-ta-bu-dong.mp3' },
@@ -5433,7 +5434,7 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   function openInteractive() {
     wasPlaying = play && play.textContent === '暂停';
     if (wasPlaying) play.click();
-    if (!player.playing) togglePlayer();
+    pausePlayerForOverlay();
     if (!frameEl.dataset.bound) {
       frameEl.dataset.bound = '1';
       frameEl.addEventListener('load', () => {
@@ -5562,7 +5563,7 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     }
   }
 
-  function playTrack(index, autoplay = true) {
+  function playTrack(index, autoplay = true, quiet = false) {
     if (!npPlayer) return Promise.resolve(false);
     const next = ((Number(index) || 0) % TRACKS.length + TRACKS.length) % TRACKS.length;
     const wasPlaying = player.playing;
@@ -5588,12 +5589,13 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     } catch {
       player.playing = false;
       syncPlayerUI();
-      toast('浏览器暂时无法播放音乐');
+      if (!quiet) toast('浏览器暂时无法播放音乐');
       return Promise.resolve(false);
     }
-    player.playing = true;
-    player.startedOnce = true;
-    syncPlayerUI();
+    if (!quiet) {
+      player.playing = true;
+      syncPlayerUI();
+    }
     if (!result || typeof result.then !== 'function') {
       finishPlayback(next);
       return Promise.resolve(true);
@@ -5608,7 +5610,11 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
         if (player.index === next) {
           player.playing = false;
           syncPlayerUI();
-          toast('浏览器暂时无法播放音乐');
+          if (!quiet) toast('浏览器暂时无法播放音乐');
+          else if (!player.autoHintShown) {
+            player.autoHintShown = true;
+            toast('点击页面任意位置播放《遇见》', 3500);
+          }
         }
         return false;
       });
@@ -5640,7 +5646,6 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
       return Promise.resolve(false);
     }
     player.playing = true;
-    player.startedOnce = true;
     syncPlayerUI();
     if (!result || typeof result.then !== 'function') {
       finishPlayback(player.index);
@@ -5665,14 +5670,6 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
     player.treePaused = false;
     syncPlayerUI();
   }
-  window.addEventListener('message', (event) => {
-    const data = event.data;
-    if (data && data.type === 'christmas:iframe-sound' && data.playing && player.playing) {
-      audio.pause();
-      player.playing = false;
-      syncPlayerUI();
-    }
-  });
 
   if (npTracks) {
     npTracks.addEventListener('click', (e) => {
@@ -5699,6 +5696,15 @@ void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}
   renderTrackList();
   syncPlayerUI();
   setQueueOpen(false);
+  function startOpeningSong(event) {
+    if (event && event.target && event.target.closest && event.target.closest('#np-disc,.np-track,#np-queue-toggle,#enter-tree')) return;
+    if (player.startedOnce || player.playing) return;
+    playTrack(0, true, true);
+  }
+  startOpeningSong();
+  document.addEventListener('pointerdown', startOpeningSong, { capture: true, passive: true, once: true });
+  document.addEventListener('touchstart', startOpeningSong, { capture: true, passive: true, once: true });
+  document.addEventListener('keydown', startOpeningSong, { capture: true, once: true });
 
   let nextShoot = 1.6;
 
